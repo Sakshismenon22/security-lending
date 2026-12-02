@@ -32,11 +32,6 @@
   overscroll-behavior: contain;
 }
 
-@media (max-height: 740px) {
-  .app-shell:has(.ledger-workspace) > .sidebar > nav { padding-block: 8px; }
-  .app-shell:has(.ledger-workspace) > .sidebar > nav a { min-height: 28px; }
-}
-
 @media (max-width: 760px) {
   .sidebar-compact > .workspace:has(.ledger-workspace) { width: 100%; }
 }
