@@ -1,9 +1,23 @@
 .wf-page.manage-loan {
   max-width: 1500px;
   margin: 0 auto;
-  padding: 14px 22px 24px;
+  padding: 8px clamp(10px, 1.25vw, 18px) 10px;
+  container-type: inline-size;
   --manage-loan-border: #ded7ef;
   --manage-loan-accent: #5b29c5;
+}
+
+.manage-loan .wf-breadcrumb {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.manage-loan .wf-breadcrumb a {
+  min-height: 24px;
+  padding: 0;
+  font-size: inherit;
 }
 
 .manage-loan-header,
@@ -33,10 +47,10 @@
 .manage-loan-metrics {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 14px 0 12px;
+  margin: 8px 0;
   border: 1px solid var(--manage-loan-border);
   border-radius: 7px;
-  padding: 9px 0;
+  padding: 7px 0;
   background: #f2ecfb;
 }
 
@@ -56,14 +70,14 @@
 .manage-loan-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 12px;
+  gap: 8px;
   align-items: start;
 }
 
-.manage-loan-summary, .manage-loan-actions { display: grid; gap: 10px; min-width: 0; }
+.manage-loan-summary, .manage-loan-actions { display: grid; gap: 8px; min-width: 0; }
 .manage-loan-card {
   min-width: 0;
-  padding: 11px 12px;
+  padding: 8px 10px;
   border: 1px solid var(--manage-loan-border);
   border-radius: 7px;
   background: var(--surface, #fff);
@@ -112,22 +126,37 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: baseline;
   gap: 8px;
-  padding: 4px 0;
+  padding: 3px 0;
   border-bottom: 1px solid #ede8f4;
+}
+
+.manage-loan-facts > .full-width {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.3fr);
+  border-bottom: 0;
 }
 
 .manage-loan-facts dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
 .manage-loan-table-scroll { overflow-x: auto; }
+.manage-loan .wf-table :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .manage-loan .wf-table tfoot th { text-align: left; }
 
-@media (max-width: 1000px) {
+@container (max-width: 800px) {
   .manage-loan-grid { grid-template-columns: minmax(0, 1fr); }
   .manage-loan-actions { grid-row: 1; }
 }
 
-@media (max-width: 620px) {
-  .wf-page.manage-loan { padding-inline: 10px; }
+@container (max-width: 560px) {
   .manage-loan-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
   .manage-loan-metrics > div:nth-child(even) { border: 0; }
   .manage-loan-facts.compact { grid-template-columns: minmax(0, 1fr); }
+  .manage-loan-facts > .full-width { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+}
+
+@media (max-width: 760px) {
+  .sidebar-compact .workspace:has(> .manage-loan) { width: 100%; }
 }
