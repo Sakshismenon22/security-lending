@@ -21,3 +21,22 @@
 .audit-workspace .paginated-table { flex: 1; min-height: 0; overflow: hidden; }
 .audit-workspace .generic-workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .audit-workspace .generic-register { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.app-shell:has(.ledger-workspace) > .sidebar {
+  height: 100dvh;
+}
+
+.app-shell:has(.ledger-workspace) > .sidebar > nav {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-height: 740px) {
+  .app-shell:has(.ledger-workspace) > .sidebar > nav { padding-block: 8px; }
+  .app-shell:has(.ledger-workspace) > .sidebar > nav a { min-height: 28px; }
+}
+
+@media (max-width: 760px) {
+  .sidebar-compact > .workspace:has(.ledger-workspace) { width: 100%; }
+}
