@@ -47,3 +47,20 @@ now uses a maximum of 5 pooled connections with 1 idle connection; restart all J
 services to apply this. The seven-process Lendora setup has a total pool limit of 35,
 plus other clients and startup connections. `DB_POOL_MAX_SIZE` and `DB_POOL_MIN_IDLE`
 override the per-process defaults. See [connection recovery and diagnostic SQL](LENDORA_AUTH.md#postgresql-sorry-too-many-clients-already).
+
+### Lender Flyway V25 checksum mismatch after switching to main
+
+If lender startup reports applied checksum `-886746472` and local checksum
+`1245003048`, the lender database previously ran the observability branch's
+V25. Stop the lender service and back up `lender_db` before running these
+commands from the repository root in Windows Command Prompt.
+
+```cmd
+psql -h localhost -p 5432 -U postgres -d lender_db -f lender-service/scripts/recover-observability-v25.sql
+start-lendora.cmd
+```
+
+Wait for the SQL command to complete successfully before starting Lendora.
+The script applies the main branch's V25 SQL and updates Flyway history in
+one transaction. It preserves the existing outbox trace column and its data.
+Use the PostgreSQL `bin` directory's `psql.exe` if `psql` is unavailable on PATH.
