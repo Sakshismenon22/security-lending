@@ -50,7 +50,7 @@ $services = @(
         Folder = 'lender-service'
         Port = 8084
         ReadyPath = '/actuator/health'
-        Command = 'call mvnw.cmd spring-boot:run -Dspring-boot.run.arguments=--lendora.auth-enabled=false'
+        Command = 'call mvnw.cmd clean spring-boot:run -Dspring-boot.run.arguments=--lendora.auth-enabled=false'
     },
     @{
         Name = 'Lifecycle service'
@@ -73,7 +73,7 @@ $frontends = @($frontend)
 if ($Lendora) {
     foreach ($service in $services) {
         if ($service.Port -in @(8081, 8084)) {
-            $service.Command = 'call mvnw.cmd spring-boot:run -Dspring-boot.run.arguments=--lendora.auth-enabled=true'
+            $service.Command = $service.Command.Replace('--lendora.auth-enabled=false', '--lendora.auth-enabled=true')
         }
     }
     $services += @{

@@ -13,7 +13,7 @@ const shares = (value) => value == null ? '—' : `${num(value)} shares`
 
 function Facts({ rows, compact = false }) {
   return <dl className={compact ? 'manage-loan-facts compact' : 'manage-loan-facts'}>
-    {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? '—'}</dd></div>)}
+    {rows.map(([label, value, fullWidth]) => <div key={label} className={fullWidth ? 'full-width' : undefined}><dt>{label}</dt><dd>{value ?? '—'}</dd></div>)}
   </dl>
 }
 
@@ -52,11 +52,12 @@ export default function ManageLoanScreen({ data, action, reason, onAction, onRea
     ['Requested quantity', shares(loan.quantity)], ['Returned quantity', shares(loan.returnedQuantity)],
     ['Security price', money(loan.price, loan.currency)], ['Price time (IST)', date(loan.priceAt)],
     ['Created (IST)', date(loan.createdAt)], ['Maturity (IST)', date(loan.maturityAt)],
-    ['Settled (IST)', date(loan.settledAt)], ['Settlement reference', loan.settlementReference],
-    ['Reservation', loan.reservationId], ['Rebate', rate(loan.rebateBps)],
-    ['Day count', loan.dayBasis ? `Actual/${loan.dayBasis}` : null], ['Billing', display(loan.billing)],
-    ['Required collateral', money(loan.requiredCollateral, loan.currency)], ['Valuation time (IST)', date(loan.valuationAt)],
-    ['Open recalls', loan.openRecallCount], ['Open margin calls', loan.openMarginCount],
+    ['Settled (IST)', date(loan.settledAt)], ['Reservation', loan.reservationId],
+    ['Rebate', rate(loan.rebateBps)], ['Day count', loan.dayBasis ? `Actual/${loan.dayBasis}` : null],
+    ['Required collateral', money(loan.requiredCollateral, loan.currency)], ['Billing', display(loan.billing)],
+    ['Valuation time (IST)', date(loan.valuationAt)], ['Open recalls', loan.openRecallCount],
+    ['Open margin calls', loan.openMarginCount],
+    ['Settlement reference', loan.settlementReference, true],
   ]
   const metrics = [
     ['Outstanding', shares(loan.outstandingQuantity)],

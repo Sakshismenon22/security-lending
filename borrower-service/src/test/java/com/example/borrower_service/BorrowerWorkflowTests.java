@@ -1728,7 +1728,7 @@ class BorrowerWorkflowTests {
         assertEquals(call, n(returned, "margin_call_id"));
         assertEquals("PENDING", returned.get("status"));
         assertEquals("OPEN", db.owned(MarginCall.class, org, call).get("status"));
-        assertEquals(7L, n(db.owned(Loan.class, org, loan), "outstanding_quantity"));
+        assertEquals(10L, n(db.owned(Loan.class, org, loan), "outstanding_quantity"));
 
         var outbox = db.rows(OutboxEvent.class, eq("organizationId", org), eq("eventType", "RETURN_REQUESTED"));
         var payload = tools.jackson.databind.json.JsonMapper.builder().build().readTree(outbox.get(outbox.size()-1).get("payload").toString());
@@ -1736,6 +1736,7 @@ class BorrowerWorkflowTests {
         assertEquals(3L, payload.path("data").path("quantity").asLong());
 
         apply(org, "RETURN_SETTLED", returnId, 1, Map.of());
+        assertEquals(7L, n(db.owned(Loan.class, org, loan), "outstanding_quantity"));
         assertEquals("OPEN", db.owned(MarginCall.class, org, call).get("status"));
         var updated = new HashMap<>(fields);
         updated.put("fulfilledAmount", "250");
